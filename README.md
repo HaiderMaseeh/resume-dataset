@@ -1,103 +1,30 @@
-IT Resume Dataset for NLP & Job Role Classification
+# IT Resume Dataset for NLP
 
-🚀 Project Overview
+About 9,000 IT resumes, scraped and cleaned for job-role classification and other NLP work.
 
-While building a Resume Analyzer system, I realized that most publicly available resume datasets were either too small, poorly structured, or not suitable for real-world NLP modeling.
+**[Download on Kaggle](https://www.kaggle.com/datasets/haidermaseeh/resume-dataset)** (about 106 MB)
 
-Instead of compromising, I decided to solve the problem myself.
+## Columns
 
-This project contains a complete pipeline to:
+| Column | Description |
+|---|---|
+| `category` | Job domain the resume was listed under |
+| `job_title` | Title extracted from the text with regex |
+| `Text` | Cleaned resume text |
 
-Scrape resume data
+## Categories
 
-Clean and preprocess text
+Java Developers/Architects, Web Developer, SQL Developers, Business Analyst, Network and Systems Administrators, Data Warehousing/ETL, Business Intelligence, Project Manager, Recruiter.
 
-Extract job titles using regex
+## Pipeline
 
-Structure the dataset for NLP applications
+1. `web scraping.py` collects resumes by category from a public resume listing site, with a delay between requests.
+2. `data_cleaning.py` removes emails, phone numbers and website header and footer text, then extracts job titles.
 
-The final dataset contains 9000+ resumes structured into machine learning–ready format.
+Both scripts were exported from Google Colab.
 
-📊 Dataset Information
+## Limitations
 
-The dataset contains the following columns:
-
-• category
-
-Represents the job domain under which the resume was categorized.
-
-• job_title
-
-Extracted job title from resume text using regular expressions.
-
-• cleaned_text
-
-Fully processed resume text after:
-
-Removing emails and phone numbers
-
-Removing headers and footers
-
-Cleaning special characters
-
-Normalizing whitespace
-
-Removing duplicates
-
-The dataset is ready for direct use in NLP and ML pipelines.
-
-📎 Kaggle Dataset
-
-The full dataset (106MB) is hosted on Kaggle:
-
-👉 https://www.kaggle.com/datasets/haidermaseeh/resume-dataset
-
-🛠 Tech Stack
-
-Python
-
-Requests
-
-BeautifulSoup
-
-Pandas
-
-Regex
-
-🧠 Key Learning Outcomes
-
-Through this project, I gained hands-on experience in:
-
-Web scraping large-scale text data
-
-Text preprocessing for NLP
-
-Regex-based pattern extraction
-
-Dataset engineering
-
-Structuring data for machine learning workflows
-
-🎯 Potential Use Cases
-
-Resume classification
-
-Job role prediction
-
-Resume similarity matching
-
-Skill extraction
-
-Recruitment analytics
-
-Transformer-based NLP models (BERT, RoBERTa, etc.)
-
-🔐 Privacy & Ethics
-
-All personally identifiable information (emails, phone numbers) has been removed to ensure privacy protection.
-
-This dataset was created for academic and research purposes.
-
-⭐ If You Found This Useful
-
-Feel free to star the repository and explore the Kaggle dataset.
+- Emails and phone numbers are removed with regular expressions, which can miss some. Names, employers and locations may remain.
+- Job titles come from a simple rule, so some are noisy.
+- Intended for academic and research use.
